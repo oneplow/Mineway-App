@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mw: #10d97e;
+  --color-mw-dark: #0a0c10;
+  --color-mw-card: var(--card-bg);
+  --color-mw-border: var(--border-subtle);
+  --font-kanit: "Kanit", sans-serif;
+  --font-inter: "Inter", sans-serif;
+}
+
+:root {
+  --app-bg: #111111;
+  --sidebar-bg: #151515;
+  --topbar-bg: rgba(17, 17, 17, 0.8);
+  --card-bg: #191919;
+  --item-bg: rgba(255, 255, 255, 0.05);
+  --text-primary: #f0f0f5;
+  --text-secondary: rgba(255, 255, 255, 0.45);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --glass-bg: rgba(25, 25, 25, 0.92);
+  --shadow-main: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.theme-light {
+  --app-bg: #f8fafc;
+  --sidebar-bg: #ffffff;
+  --topbar-bg: rgba(248, 250, 252, 0.7);
+  --card-bg: #ffffff;
+  --item-bg: rgba(0, 0, 0, 0.03);
+  --text-primary: #0f172a;
+  --text-secondary: rgba(15, 23, 42, 0.5);
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --shadow-main: 0 8px 30px rgba(15, 23, 42, 0.04);
+}
+
+/* ── Base ── */
+@layer base {
+  body {
+    background-color: var(--app-bg);
+    color: var(--text-primary);
+    @apply font-kanit antialiased;
+    margin: 0;
+    overflow: hidden;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  ::selection {
+    background: rgba(16, 217, 126, 0.2);
+  }
+  
+  /* Override font-mono to use Kanit instead of monospace */
+  .font-mono {
+    font-family: "Kanit", sans-serif !important;
+  }
+}
+
+/* ── Bento Cell ── */
+.bento-cell {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.bento-cell:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+.theme-light .bento-cell {
+  background: var(--glass-bg);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.theme-light .bento-cell:hover {
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+/* ── Standard Buttons ── */
+.btn-primary {
+  @apply bg-mw font-extrabold px-6 py-3 rounded-xl transition-all flex items-center justify-center gap-2;
+  box-shadow: 0 4px 15px rgba(16, 217, 126, 0.2);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  @apply bg-[#0fc773] -translate-y-0.5;
+  box-shadow: 0 4px 25px rgba(16, 217, 126, 0.35);
+}
+
+.btn-primary:disabled {
+  @apply opacity-50 translate-y-0 shadow-none;
+}
+
+.btn-danger {
+  @apply bg-[#ff3b3b] text-white font-bold px-6 py-3 rounded-xl transition-all flex items-center justify-center gap-2;
+  box-shadow: 0 4px 15px rgba(255, 59, 59, 0.2);
+}
+
+.btn-danger:hover {
+  @apply bg-[#ff4d4d] -translate-y-0.5;
+  box-shadow: 0 4px 25px rgba(255, 59, 59, 0.35);
+}
+
+.btn-ghost {
+  @apply bg-white/5 text-[var(--text-primary)] font-bold px-6 py-3 rounded-xl border border-white/10 transition-all flex items-center justify-center gap-2;
+}
+
+.theme-light .btn-ghost {
+  @apply bg-black/5 border-black/10;
+}
+
+.btn-ghost:hover {
+  @apply bg-white/10;
+}
+
+.theme-light .btn-ghost:hover {
+  @apply bg-black/10;
+}
+
+/* ── Animations ── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(16, 217, 126, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(16, 217, 126, 0.4);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes wave {
+  0%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(14deg); }
+  30% { transform: rotate(-8deg); }
+  45% { transform: rotate(14deg); }
+  60% { transform: rotate(-4deg); }
+  75% { transform: rotate(10deg); }
+  90% { transform: rotate(0deg); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out both;
+}
+
+.animate-slide-in-r {
+  animation: slideInRight 0.4s ease-out both;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-wave {
+  animation: wave 2.5s ease-in-out infinite;
+  transform-origin: 70% 70%;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ── Glass cards ── */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-main);
+}
+
+.bento-cell {
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid var(--border-subtle);
+  transition: all 0.3s ease;
+}
+.bento-cell:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* ── Gradient text ── */
+.text-gradient-mw {
+  background: linear-gradient(135deg, #10d97e, #0ea5e9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Shimmer loading */
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.04), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ── Stagger animation delays ── */
+.delay-1 { animation-delay: 60ms; }
+.delay-2 { animation-delay: 120ms; }
+.delay-3 { animation-delay: 180ms; }
+.delay-4 { animation-delay: 240ms; }
+.delay-5 { animation-delay: 300ms; }
